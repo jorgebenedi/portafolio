@@ -342,9 +342,11 @@ function VivoCarga({ vivo }) {
           <button type="button" onClick={repetir}>
             Repetir
           </button>
-          <a href={vivo.href} target="_blank" rel="noreferrer">
-            Abrir la app <span aria-hidden="true">↗</span>
-          </a>
+          {vivo.href && (
+            <a href={vivo.href} target="_blank" rel="noreferrer">
+              Abrir la app <span aria-hidden="true">↗</span>
+            </a>
+          )}
         </>
       }
     >
