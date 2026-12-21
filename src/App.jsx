@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { PERFIL, PROYECTOS } from './datos';
 import CampoNeuronal from './CampoNeuronal';
 import Cursor from './Cursor';
@@ -143,11 +143,74 @@ function useVista() {
   return vista;
 }
 
+// Móvil: un botón «Menú» abre las secciones a pantalla completa, en grande y fáciles de tocar
+function MenuMovil({ vista, abierto, cerrar }) {
+  const enProyecto = PROYECTOS.some((p) => p.id === vista);
+  const botonCerrar = useRef(null);
+  useEffect(() => {
+    if (!abierto) return undefined;
+    const raiz = document.documentElement;
+    raiz.classList.add('menu-abierto');
+    botonCerrar.current?.focus({ preventScroll: true });
+    // Esc cierra el menú antes de que el teclado de la página lo use para volver al inicio
+    const tecla = (e) => {
+      if (e.key !== 'Escape') return;
+      e.stopImmediatePropagation();
+      cerrar();
+    };
+    window.addEventListener('keydown', tecla, true);
+    return () => {
+      raiz.classList.remove('menu-abierto');
+      window.removeEventListener('keydown', tecla, true);
+    };
+  }, [abierto, cerrar]);
+
+  return (
+    <div className={`menu-movil ${abierto ? 'is-open' : ''}`} id="menu-movil" aria-hidden={!abierto} inert={abierto ? undefined : ''}>
+      <div className="menu-movil-barra">
+        <a href={enlace('inicio')} className="nav-name" onClick={cerrar}>{PERFIL.nombre}</a>
+        <button ref={botonCerrar} type="button" className="nav-menu-btn" onClick={cerrar}>Cerrar</button>
+      </div>
+      <nav className="menu-movil-lista" aria-label="Secciones">
+        {PERFIL.menu.map((m, i) => {
+          const actual = m.vista === vista || (m.vista === 'proyectos' && enProyecto);
+          return (
+            <a key={m.vista} href={enlace(m.vista)} onClick={cerrar} aria-current={actual ? 'page' : undefined} style={{ '--i': i }}>
+              <span className="menu-movil-num">0{i + 1}</span>
+              {m.label}
+            </a>
+          );
+        })}
+      </nav>
+      <ul className="menu-movil-contacto">
+        {enlacesContacto().map((e) => (
+          <li key={e.href}>
+            <a href={e.href} target={e.href.startsWith('mailto:') ? undefined : '_blank'} rel="noreferrer">{e.label}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function Nav({ vista }) {
   const enProyecto = PROYECTOS.some((p) => p.id === vista);
+  const [abierto, setAbierto] = useState(false);
+  const cerrar = useCallback(() => setAbierto(false), []);
+  useEffect(() => setAbierto(false), [vista]);
   return (
+    <>
     <header className="nav">
       <a href={enlace('inicio')} className="nav-name">{PERFIL.nombre}</a>
+      <button
+        type="button"
+        className="nav-menu-btn"
+        aria-expanded={abierto}
+        aria-controls="menu-movil"
+        onClick={() => setAbierto(true)}
+      >
+        Menú
+      </button>
       <nav className="nav-links" aria-label="Secciones">
         {PERFIL.menu.map((m) => {
           const actual = m.vista === vista || (m.vista === 'proyectos' && enProyecto);
@@ -164,6 +227,8 @@ function Nav({ vista }) {
         })}
       </nav>
     </header>
+    <MenuMovil vista={vista} abierto={abierto} cerrar={cerrar} />
+    </>
   );
 }
 

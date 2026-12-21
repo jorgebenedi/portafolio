@@ -1046,3 +1046,88 @@ html:not(.fuentes-listas) .vista-seccion > section:first-child > .eyebrow:first-
   .siguiente-bloque { flex-direction: column; align-items: flex-start; margin-top: 80px; }
   .anterior { padding-bottom: 0; }
 }
+
+/* ---------- Menú de móvil ---------- */
+/* en el escritorio no existe: el botón y la capa solo aparecen en pantallas estrechas */
+.nav-menu-btn, .menu-movil { display: none; }
+
+@media (max-width: 760px) {
+  .nav { padding: 12px 0; }
+  .nav-links { display: none; }
+  .nav-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .nav-menu-btn:active { background: var(--accent-dim); border-color: var(--accent); }
+  html[data-vista='inicio'] .nav-menu-btn { visibility: hidden; }
+
+  .menu-movil {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    padding: 0 var(--gutter) max(28px, env(safe-area-inset-bottom));
+    background: var(--bg);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+  }
+  .menu-movil.is-open { opacity: 1; visibility: visible; transition: opacity 0.25s ease; }
+  html.menu-abierto, html.menu-abierto body { overflow: hidden; }
+
+  .menu-movil-barra { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; }
+  .menu-movil-lista { display: flex; flex-direction: column; margin-top: auto; border-top: 1px solid var(--line); }
+  .menu-movil-lista a {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--serif);
+    font-size: clamp(40px, 12vw, 56px);
+    line-height: 1.05;
+    color: rgba(232, 230, 222, 0.45);
+    text-decoration: none;
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  .menu-movil-lista a[aria-current='page'] { color: var(--text); }
+  .menu-movil-lista a:active { color: var(--accent); }
+  .menu-movil-num { font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; color: var(--muted); }
+  .menu-movil.is-open .menu-movil-lista a {
+    animation: menu-movil-entra 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+    animation-delay: calc(60ms + var(--i) * 50ms);
+  }
+  @keyframes menu-movil-entra { to { opacity: 1; transform: none; } }
+
+  .menu-movil-contacto { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 28px 0 0; padding: 0; }
+  .menu-movil-contacto a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 14px;
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  /* AI Labs: la firma de abajo no pisa la última fila */
+  .labs-corner { left: 14px; right: 14px; bottom: 18px; font-size: 9px; letter-spacing: 0.2em; white-space: nowrap; }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .menu-movil, .menu-movil.is-open { transition: none; }
+  .menu-movil.is-open .menu-movil-lista a { animation: none; opacity: 1; transform: none; }
+}
