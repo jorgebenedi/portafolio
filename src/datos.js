@@ -118,11 +118,11 @@ export const PROYECTOS = [
     resumen:
       'Una aplicación que desafía los límites de la innovación en el fitness, combinando inteligencia artificial y ciencia para llevar tu progreso en el gimnasio al siguiente nivel. Un entrenador personal potenciado con IA que genera rutinas y programas por semanas, analiza cada entrenamiento, realiza check-ins semanales y utiliza datos de Apple Salud para interpretar tu sueño, pasos y actividad cardiovascular. Todo diseñado para convertir tus datos en progreso real.',
     stack: ['React', 'Expo', 'Node', 'MongoDB', 'OpenAI', 'Stripe'],
-    // ventana «En vivo»: la pantalla de carga de la app, sin enlace a la web
-    // (21 dic 2026: REGAIN aún no está abierta al público)
+    // ventana «En vivo»: la landing real, navegable dentro de la página
     vivo: {
-      tipo: 'carga',
-      pista: 'La pantalla de carga de la app. Aún no está abierta al público.',
+      tipo: 'web',
+      src: 'https://www.regainaifitness.com',
+      pista: 'La landing en producción. Se puede recorrer aquí mismo.',
     },
     claves: [
       {
